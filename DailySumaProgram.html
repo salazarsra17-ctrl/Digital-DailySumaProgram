@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DAILY SUMA PROGRAM – Digital</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f4f6f8;
+    }
+
+    .page {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 4px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.15);
+      padding: 16px 16px 24px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button {
+      padding: 6px 10px;
+      border-radius: 3px;
+      border: 1px solid #1976d2;
+      background: #2196f3;
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.secondary {
+      border-color: #888;
+      background: #fff;
+      color: #333;
+    }
+    button.danger {
+      border-color: #c62828;
+      background: #e53935;
+    }
+
+    button:hover {
+      filter: brightness(0.95);
+    }
+
+    .date-box {
+      font-size: 12px;
+    }
+    .date-box label {
+      margin-right: 4px;
+    }
+
+    input[type="date"] {
+      font-size: 12px;
+      padding: 3px 4px;
+    }
+
+    /* Layout de las líneas */
+    #linesContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .line-box {
+      border: 1px solid #d0d7de;
+      border-radius: 3px;
+      flex: 1 1 30%;
+      min-width: 380px;
+      background: #fafbfc;
+    }
+
+    .line-title {
+      background: #e9edf1;
+      border-bottom: 1px solid #d0d7de;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .line-subtitle {
+      padding: 2px 6px;
+      font-size: 10px;
+      color: #777;
+      border-bottom: 1px solid #d0d7de;
+    }
+
+    table.line-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+    }
+
+    table.line-table th,
+    table.line-table td {
+      border: 1px solid #d0d7de;
+      padding: 2px 3px;
+      text-align: left;
+    }
+
+    table.line-table th {
+      background: #f0f3f7;
+      font-weight: bold;
+      font-size: 10px;
+    }
+
+    table.line-table td.row-num {
+      width: 18px;
+      text-align: center;
+      background: #f9fafb;
+    }
+
+    input.cell-input {
+      width: 100%;
+      border: none;
+      padding: 2px 3px;
+      font-size: 11px;
+      outline: none;
+      background: transparent;
+    }
+
+    input.cell-input:focus {
+      outline: 1px solid #1976d2;
+      outline-offset: -1px;
+      background: #e3f2fd;
+    }
+
+    /* Colores de estados */
+    .status-completed {
+      background: #d4edda;
+      color: #155724;
+    }
+    .status-nokit {
+      background: #ffe0b2;
+      color: #e65100;
+    }
+    .status-notpicked {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .status-addedlate {
+      background: #fff8e1;
+      color: #b28704;
+    }
+    .status-systemdown {
+      background: #e1f5fe;
+      color: #01579b;
+    }
+
+    /* Comentarios + Totals/Users */
+    .bottom-area {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: start;
+    }
+
+    .comments-box {
+      border: 1px solid #d0d7de;
+      border-radius: 3px;
+      background: #fafbfc;
+    }
+
+    .comments-title {
+      background: #e9edf1;
+      border-bottom: 1px solid #d0d7de;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    textarea#comments {
+      width: 100%;
+      min-height: 60px;
+      border: none;
+      padding: 4px 6px;
+      font-size: 11px;
+      resize: vertical;
+      background: transparent;
+      outline: none;
+    }
+
+    .small-table-box {
+      border: 1px solid #d0d7de;
+      border-radius: 3px;
+      background: #fafbfc;
+      font-size: 11px;
+    }
+
+    .small-table-title {
+      background: #e9edf1;
+      border-bottom: 1px solid #d0d7de;
+      padding: 4px 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    table.small-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    table.small-table th,
+    table.small-table td {
+      border: 1px solid #d0d7de;
+      padding: 3px 4px;
+      text-align: left;
+    }
+
+    table.small-table th {
+      background: #f0f3f7;
+      font-weight: bold;
+    }
+
+    .totals-footer {
+      font-size: 10px;
+      text-align: right;
+      padding: 2px 4px;
+      color: #555;
+    }
+
+    @media (max-width: 1000px) {
+      .line-box {
+        min-width: 100%;
+      }
+      .bottom-area {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>DAILY SUMA PROGRAM – Digital</h1>
+    <div class="subtitle">Digital version of the manual picker sheet</div>
+
+    <div class="top-bar">
+      <div class="btn-bar">
+        <button id="btnSave">💾 Save (this date)</button>
+        <button id="btnLoad" class="secondary">📂 Load saved data</button>
+        <button id="btnClear" class="danger">🧹 Clear this date</button>
+        <button id="btnExport" class="secondary">📤 Export to CSV</button>
+      </div>
+      <div class="date-box">
+        <label for="dateInput"><strong>Date:</strong></label>
+        <input type="date" id="dateInput" />
+      </div>
+    </div>
+
+    <div id="linesContainer"></div>
+
+    <div class="bottom-area">
+      <div class="comments-box">
+        <div class="comments-title">Comments</div>
+        <textarea id="comments" placeholder="No fast track @ 6:00am, no 2BL50, 2FL01 kit carts, etc."></textarea>
+      </div>
+
+      <div class="small-table-box">
+        <div class="small-table-title">Totals</div>
+        <table class="small-table">
+          <thead>
+            <tr>
+              <th>Picked</th>
+              <th>Not Picked</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="pickedCount">0</td>
+              <td id="notPickedCount">0</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="totals-footer">
+          TOTAL: <span id="totalCount">0</span>
+        </div>
+      </div>
+
+      <div class="small-table-box">
+        <div class="small-table-title">Users</div>
+        <table class="small-table">
+          <thead>
+            <tr>
+              <th>Picked By</th>
+              <th>Total Picked</th>
+            </tr>
+          </thead>
+          <tbody id="usersBody">
+            <!-- filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- CONFIGURACIÓN DE LAS LÍNEAS ----
+    const lineConfigs = [
+      { id: "30", label: "LINE 30",    group: "UVC # / 2BK01",                 bins: ["2BK01"] },
+      { id: "31", label: "LINE 31",    group: "UVC # / 2BK51 / 2BK52",         bins: ["2BK51","2BK52"] },
+      { id: "32", label: "LINE 32",    group: "UVC # / 2DK01 / 2DK02 / 2DK03", bins: ["2DK01","2DK02","2DK03"] },
+      { id: "33", label: "LINE 33",    group: "UVC # / 2FK01",                 bins: ["2FK01"] },
+      { id: "35", label: "LINE 35",    group: "UVC # / 2FK51 / 2FK52",         bins: ["2FK51","2FK52"] },
+      { id: "60", label: "LINE 60",    group: "UVC # / 3BK01",                 bins: ["3BK01"] },
+      { id: "61", label: "LINE 61",    group: "UVC # / 3DK01 / 3DK02 / 3DK03 / 3DK04", bins: ["3DK01","3DK02","3DK03","3DK04"] },
+      { id: "62A",label: "LINE 62 (A)",group: "UVC # / 3GK01 / 3GK02 / 3GK03", bins: ["3GK01","3GK02","3GK03"] },
+      { id: "62B",label: "LINE 62 (B)",group: "UVC # / 3GK04 / 3GK05 / 3GK06", bins: ["3GK04","3GK05","3GK06"] },
+      { id: "65", label: "LINE 65",    group: "UVC # / 3FK01 / 3FK02 / 3FK03 / 3FK04", bins: ["3FK01","3FK02","3FK03","3FK04"] }
+    ];
+
+    const STORAGE_KEY = "DailySumaProgram_v2";
+
+    // ---- CREAR TABLAS DINÁMICAMENTE ----
+    function buildLines() {
+      const container = document.getElementById("linesContainer");
+      container.innerHTML = "";
+
+      lineConfigs.forEach(cfg => {
+        const box = document.createElement("div");
+        box.className = "line-box";
+
+        const title = document.createElement("div");
+        title.className = "line-title";
+        title.textContent = cfg.label;
+        box.appendChild(title);
+
+        const sub = document.createElement("div");
+        sub.className = "line-subtitle";
+        sub.textContent = cfg.group + " / INITIALS";
+        box.appendChild(sub);
+
+        const table = document.createElement("table");
+        table.className = "line-table";
+
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+
+        const thNum = document.createElement("th");
+        thNum.textContent = "#";
+        headerRow.appendChild(thNum);
+
+        const thUvc = document.createElement("th");
+        thUvc.textContent = "UVC #";
+        headerRow.appendChild(thUvc);
+
+        cfg.bins.forEach(bin => {
+          const th = document.createElement("th");
+          th.textContent = bin;
+          headerRow.appendChild(th);
+        });
+
+        const thInit = document.createElement("th");
+        thInit.textContent = "INITIALS";
+        headerRow.appendChild(thInit);
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+
+        for (let row = 1; row <= 5; row++) {
+          const tr = document.createElement("tr");
+
+          const tdN = document.createElement("td");
+          tdN.className = "row-num";
+          tdN.textContent = row;
+          tr.appendChild(tdN);
+
+          // UVC
+          const tdUvc = document.createElement("td");
+          const uvcInput = document.createElement("input");
+          uvcInput.type = "text";
+          uvcInput.className = "cell-input";
+          uvcInput.dataset.line = cfg.id;
+          uvcInput.dataset.row = String(row);
+          uvcInput.dataset.col = "UVC";
+          uvcInput.id = `L${cfg.id}_R${row}_UVC`;
+          tdUvc.appendChild(uvcInput);
+          tr.appendChild(tdUvc);
+
+          // BINS
+          cfg.bins.forEach(bin => {
+            const td = document.createElement("td");
+            const binInput = document.createElement("input");
+            binInput.type = "text";
+            binInput.className = "cell-input";
+            binInput.dataset.line = cfg.id;
+            binInput.dataset.row = String(row);
+            binInput.dataset.col = bin;
+            binInput.id = `L${cfg.id}_R${row}_${bin}`;
+            td.appendChild(binInput);
+            tr.appendChild(td);
+          });
+
+          // INITIALS
+          const tdInit = document.createElement("td");
+          const initInput = document.createElement("input");
+          initInput.type = "text";
+          initInput.className = "cell-input";
+          initInput.dataset.line = cfg.id;
+          initInput.dataset.row = String(row);
+          initInput.dataset.col = "INITIALS";
+          initInput.id = `L${cfg.id}_R${row}_INITIALS`;
+          tdInit.appendChild(initInput);
+          tr.appendChild(tdInit);
+
+          tbody.appendChild(tr);
+        }
+
+        table.appendChild(tbody);
+        box.appendChild(table);
+        container.appendChild(box);
+      });
+    }
+
+    // ---- UTILIDADES ----
+    function getAllInputs() {
+      return Array.from(document.querySelectorAll("input.cell-input"));
+    }
+
+    function getDateKey() {
+      const dateInput = document.getElementById("dateInput");
+      return dateInput.value || "";
+    }
+
+    function normalizeStatus(value) {
+      if (!value) return null;
+      const v = value.trim().toLowerCase();
+      if (["completed","complete","done"].includes(v)) return "completed";
+      if (["nokit","no kit","no kit cart","no cart"].includes(v)) return "nokit";
+      if (["not picked","notpicked","skip"].includes(v)) return "notpicked";
+      if (["added late","late"].includes(v)) return "addedlate";
+      if (["system down","fast track down","fasttrack down","ft down"].includes(v)) return "systemdown";
+      return null;
+    }
+
+    function applyStatusClass(input) {
+      const status = normalizeStatus(input.value);
+      input.classList.remove(
+        "status-completed",
+        "status-nokit",
+        "status-notpicked",
+        "status-addedlate",
+        "status-systemdown"
+      );
+      if (!status) return;
+      if (status === "completed") input.classList.add("status-completed");
+      else if (status === "nokit") input.classList.add("status-nokit");
+      else if (status === "notpicked") input.classList.add("status-notpicked");
+      else if (status === "addedlate") input.classList.add("status-addedlate");
+      else if (status === "systemdown") input.classList.add("status-systemdown");
+    }
+
+    // ---- TOTALES & USERS (corregido) ----
+    function updateSummary() {
+      let picked = 0;
+      let notPicked = 0;
+      const users = {}; // initials -> count
+
+      const inputs = getAllInputs();
+
+      // 1) Mapa de iniciales por (line,row)
+      const initialsByRow = new Map();
+      inputs.forEach(input => {
+        if (input.dataset.col === "INITIALS") {
+          const val = (input.value || "").trim();
+          if (val) {
+            const key = input.dataset.line + "|" + input.dataset.row;
+            initialsByRow.set(key, val.toUpperCase());
+          }
+        }
+      });
+
+      // 2) Contar por CELDA de estado (todas las columnas menos UVC/INITIALS)
+      inputs.forEach(input => {
+        const col = input.dataset.col;
+        if (col === "UVC" || col === "INITIALS") return;
+
+        const status = normalizeStatus(input.value);
+        if (!status) return; // celda vacía o sin estado válido
+
+        const key = input.dataset.line + "|" + input.dataset.row;
+
+        if (status === "completed") {
+          picked++;
+          const init = initialsByRow.get(key);
+          if (init) {
+            users[init] = (users[init] || 0) + 1;
+          }
+        } else {
+          // cualquier estado válido diferente de completed cuenta como not picked
+          notPicked++;
+        }
+      });
+
+      const total = picked + notPicked;
+
+      const pickedEl = document.getElementById("pickedCount");
+      const notEl = document.getElementById("notPickedCount");
+      const totalEl = document.getElementById("totalCount");
+      pickedEl.textContent = picked;
+      notEl.textContent = notPicked;
+      totalEl.textContent = total;
+
+      // Tabla de usuarios
+      const usersBody = document.getElementById("usersBody");
+      usersBody.innerHTML = "";
+      Object.keys(users).sort().forEach(init => {
+        const tr = document.createElement("tr");
+        const td1 = document.createElement("td");
+        const td2 = document.createElement("td");
+        td1.textContent = init;
+        td2.textContent = users[init];
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        usersBody.appendChild(tr);
+      });
+    }
+
+    // ---- GUARDAR / CARGAR ----
+    function readStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        return JSON.parse(raw);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writeStorage(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function saveCurrentDate() {
+      const key = getDateKey();
+      if (!key) return;
+
+      const store = readStorage();
+      const dateData = {};
+
+      getAllInputs().forEach(input => {
+        dateData[input.id] = input.value;
+      });
+      dateData["comments"] = document.getElementById("comments").value || "";
+
+      store[key] = dateData;
+      writeStorage(store);
+    }
+
+    function loadCurrentDate() {
+      const key = getDateKey();
+      if (!key) return;
+
+      const store = readStorage();
+      const dateData = store[key] || {};
+
+      getAllInputs().forEach(input => {
+        input.value = dateData[input.id] || "";
+        applyStatusClass(input);
+      });
+      document.getElementById("comments").value = dateData["comments"] || "";
+
+      updateSummary();
+    }
+
+    function clearCurrentDate() {
+      const key = getDateKey();
+      if (!key) return;
+      if (!confirm("Clear all data for this date?")) return;
+
+      getAllInputs().forEach(input => {
+        input.value = "";
+        applyStatusClass(input);
+      });
+      document.getElementById("comments").value = "";
+
+      const store = readStorage();
+      delete store[key];
+      writeStorage(store);
+
+      updateSummary();
+    }
+
+    // ---- EXPORTAR A CSV ----
+    function exportToCSV() {
+      const dateKey = getDateKey() || "no-date";
+      const rows = [];
+
+      // encabezado CSV
+      const header = ["Date","Line","Row","UVC#","Bin/Column","Value","INITIALS"];
+      rows.push(header.join(","));
+
+      getAllInputs().forEach(input => {
+        const line = input.dataset.line;
+        const row = input.dataset.row;
+        const col = input.dataset.col;
+        const value = (input.value || "").replace(/"/g,'""');
+
+        if (col === "INITIALS") return; // lo tratamos aparte
+
+        const keyForInit = line + "|" + row + "|INITIALS";
+        const initialsInput = document.querySelector(
+          `input[data-line="${line}"][data-row="${row}"][data-col="INITIALS"]`
+        );
+        const initials = initialsInput ? (initialsInput.value || "").replace(/"/g,'""') : "";
+
+        rows.push([
+          `"${dateKey}"`,
+          `"${line}"`,
+          `"${row}"`,
+          `"${col === "UVC" ? value : ""}"`,
+          `"${col === "UVC" ? "" : col}"`,
+          `"${col === "UVC" ? "" : value}"`,
+          `"${initials}"`
+        ].join(","));
+      });
+
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `DailySuma_${dateKey}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ---- EVENTOS EN INPUTS (incluye ENTER) ----
+    function attachInputEvents() {
+      getAllInputs().forEach(input => {
+        input.addEventListener("input", () => {
+          applyStatusClass(input);
+          updateSummary();
+        });
+        input.addEventListener("blur", () => {
+          applyStatusClass(input);
+          saveCurrentDate();
+          updateSummary();
+        });
+        input.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            input.blur(); // guarda y actualiza al soltar
+          }
+        });
+      });
+
+      const comments = document.getElementById("comments");
+      comments.addEventListener("blur", () => {
+        saveCurrentDate();
+      });
+    }
+
+    // ---- INICIALIZAR ----
+    function initDate() {
+      const input = document.getElementById("dateInput");
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth()+1).padStart(2,"0");
+      const dd = String(today.getDate()).padStart(2,"0");
+      input.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function initButtons() {
+      document.getElementById("btnSave").addEventListener("click", () => { 
+        saveCurrentDate();
+        alert("Saved for this date.");
+      });
+      document.getElementById("btnLoad").addEventListener("click", () => {
+        loadCurrentDate();
+      });
+      document.getElementById("btnClear").addEventListener("click", () => {
+        clearCurrentDate();
+      });
+      document.getElementById("btnExport").addEventListener("click", () => {
+        exportToCSV();
+      });
+
+      document.getElementById("dateInput").addEventListener("change", () => {
+        loadCurrentDate();
+      });
+    }
+
+    // ---- MAIN ----
+    window.addEventListener("DOMContentLoaded", () => {
+      buildLines();
+      initDate();
+      attachInputEvents();
+      initButtons();
+      loadCurrentDate(); // por si ya hay data guardada hoy
+      updateSummary();
+    });
+  </script>
+</body>
+</html>
